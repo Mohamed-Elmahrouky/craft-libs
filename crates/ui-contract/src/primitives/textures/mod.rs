@@ -65,7 +65,10 @@ pub struct TextureCache;
 
 impl TextureCache {
     /// The number of textures above which the cache drops those no frame asked for lately.
-    pub const CAPACITY: usize = 256;
+    /// A whole app's icon set (hundreds of small textures, one key per icon/size/stroke) must
+    /// fit without dropping: at 256 the set never fits, entries churn frame to frame, and
+    /// rows replayed from records against dropped textures lose their icons until repainted.
+    pub const CAPACITY: usize = 4096;
 
     /// The texture for `key`: loads `image()` on the first request and returns the same texture afterwards. A key
     /// names everything the image depends on (icon, pixel size, stroke, mirroring), so a changed input is a
