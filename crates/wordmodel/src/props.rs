@@ -23,8 +23,8 @@ mod para_props;
 mod table_props;
 
 pub use char_props::{
-    CharProps, CombineBrackets, DEFAULT_FONT_SIZE, EastAsianLayout, EmphasisMark, Highlight, Ligatures, NumChange, PropChange, ThemeFont, Underline,
-    VertAlign,
+    CharProps, CombineBrackets, DEFAULT_FONT_SIZE, EastAsianLayout, EmphasisMark, Highlight, Ligatures, LinkHistory, NumChange, PropChange,
+    ThemeFont, Underline, VertAlign,
 };
 pub use color::{Rgb, TextColor};
 pub use para_props::{
@@ -32,8 +32,8 @@ pub use para_props::{
     TextAlignment, TextFrame,
 };
 pub use table_props::{
-    CellPicture, CellProps, HeightRule, PictureRepeat, RowProps, TableFloat, TableLook, TableProps, TextDirection, TextVert, VAlign, VMerge,
-    anchor_ooxml, valign_from_anchor,
+    CellMergeChange, CellPicture, CellProps, HeightRule, MergeMark, PictureRepeat, RowProps, TableFloat, TableLook, TableProps, TextDirection,
+    TextVert, VAlign, VMerge, anchor_ooxml, valign_from_anchor,
 };
 
 #[cfg(test)]
@@ -128,6 +128,14 @@ mod tests {
         assert_eq!(r.bold, Some(true));
         assert_eq!(r.size, Some(14.0));
         assert_eq!(r.italic, Some(true));
+    }
+
+    /// Diagonals are not grid lines: a cell holding only a diagonal shows no edge or inner border.
+    #[test]
+    fn diagonals_alone_are_not_visible_borders() {
+        let thin = Border::single(0.5);
+        assert!(!Borders { tl2br: Some(thin), tr2bl: Some(thin), ..Default::default() }.any_visible());
+        assert!(Borders { top: Some(thin), tl2br: Some(thin), ..Default::default() }.any_visible());
     }
 
     #[test]
